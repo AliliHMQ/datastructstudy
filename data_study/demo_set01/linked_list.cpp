@@ -1,4 +1,5 @@
 //单链表 demo
+/*
 #include <iostream>
 using namespace std;
 
@@ -85,4 +86,48 @@ int main() {
 
     cout << "查找10: " << (list.search(10) ? "找到" : "未找到") << endl;
     return 0;
+}
+*/
+
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 100010;
+
+int head, e[N], ne[N], idx;
+// head: 头节点下标，-1 表示空
+// e[i]: 节点 i 的值
+// ne[i]: 节点 i 的下一个节点下标
+// idx: 当前用到哪个点
+
+void init() {
+    head = -1;
+    idx = 0;
+}
+
+// 头插
+void add_to_head(int x) {
+    e[idx] = x;
+    ne[idx] = head;
+    head = idx++;
+}
+
+// 在下标为 k 的节点后面插入 x
+void add_after(int k, int x) {
+    e[idx] = x;
+    ne[idx] = ne[k];
+    ne[k] = idx++;
+}
+
+// 删除下标为 k 的节点的后面一个节点
+void remove_after(int k) {
+    ne[k] = ne[ne[k]];
+}
+
+// 遍历
+void print() {
+    for (int i = head; i != -1; i = ne[i]) {
+        cout << e[i] << ' ';
+    }
+    cout << '\n';
 }

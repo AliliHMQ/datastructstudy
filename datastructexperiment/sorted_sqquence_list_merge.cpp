@@ -80,3 +80,82 @@ int main(){
     ListOutput(Lc);
     return 0;
 }
+
+
+//
+/*
+#include <bits/stdc++.h>
+#define MAXSIZE 100005
+using namespace std;
+
+//建顺序表
+struct sqlist{
+    int *elem;
+    int length;
+};
+
+//初始化
+void initlist(sqlist &L){
+    L.elem=new int[MAXSIZE];
+    L.length=0;
+}
+
+//初始化顺序表
+void listinsert(sqlist &L,int n){
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        L.elem[i]=x;
+        L.length++;
+    }
+}
+
+
+//加入元素函数
+void insertelem(sqlist &L,int x){
+    L.elem[L.length]=x;
+    L.length++;
+}
+
+//升序合并
+void sort(sqlist &LA,sqlist &LB,sqlist &LC){
+    int n=LA.length;
+    int m=LB.length;
+    LC.length=m+n;
+    int i=0;
+    int j=0;
+    int k=0;
+    while(i<n && j<m){
+        if(LA.elem[i]<=LB.elem[j]) LC.elem[k++]=LA.elem[i++];
+        else LC.elem[k++]=LB.elem[j++];
+    }
+    while(i<n) LC.elem[k++]=LA.elem[i++];
+    while(j<m) LC.elem[k++]=LB.elem[j++];
+}
+
+int main(){
+    sqlist LA,LB,LC;
+    initlist(LC);
+    int n,m;
+    
+    cin>>n;
+    initlist(LA);
+    listinsert(LA,n);
+    
+    cin>>m;
+    initlist(LB);
+    listinsert(LB,m);
+    
+    sort(LA,LB,LC);
+    
+    for(int i=0;i<LC.length;i++){
+        cout<<LC.elem[i]<<" ";
+    }
+    cout<<'\n';
+    
+    delete[] LA.elem;
+    delete[] LB.elem;
+
+    return 0;
+}
+*/

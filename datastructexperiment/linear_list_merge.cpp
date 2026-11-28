@@ -112,6 +112,7 @@ int main()
 */
 
 //自主编写
+
 #include <bits/stdc++.h>
 #define MAXSIZE 100005
 using namespace std;
